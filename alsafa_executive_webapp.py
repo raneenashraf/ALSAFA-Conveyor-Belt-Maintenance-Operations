@@ -17,7 +17,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
-from pathlib import Path
+
 warnings.filterwarnings('ignore')
 
 # Set Streamlit Page Configuration
@@ -28,8 +28,15 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Workspace Paths
-BASE_DIR = Path(__file__).parent
+# Dynamic Workspace & Cloud Paths Resolution
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(os.path.join(BASE_DIR, "Alsafa_Maintenance_Final_Report.xlsx")):
+    WORKSPACE_DIR = BASE_DIR
+elif os.path.exists(r"C:/Users/Al-Ansar Technology/OneDrive/Desktop/YAKOUT_APP/Alsafa_Maintenance_Final_Report.xlsx"):
+    WORKSPACE_DIR = r"C:/Users/Al-Ansar Technology/OneDrive/Desktop/YAKOUT_APP"
+else:
+    WORKSPACE_DIR = BASE_DIR
+
 EXCEL_INPUT_PATH = os.path.join(WORKSPACE_DIR, "Alsafa_Maintenance_Final_Report.xlsx")
 BACKLOG_PATH = os.path.join(WORKSPACE_DIR, "Alsafa_Live_Backlog.csv")
 

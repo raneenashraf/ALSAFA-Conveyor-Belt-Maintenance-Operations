@@ -29,8 +29,15 @@ except ImportError:
 
 warnings.filterwarnings('ignore')
 
-# Set Output Directories
-WORKSPACE_DIR = r"C:/Users/Al-Ansar Technology/OneDrive/Desktop/YAKOUT_APP"
+# Dynamic Workspace & Cloud Paths Resolution
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(os.path.join(BASE_DIR, "Alsafa_Maintenance_Final_Report.xlsx")):
+    WORKSPACE_DIR = BASE_DIR
+elif os.path.exists(r"C:/Users/Al-Ansar Technology/OneDrive/Desktop/YAKOUT_APP/Alsafa_Maintenance_Final_Report.xlsx"):
+    WORKSPACE_DIR = r"C:/Users/Al-Ansar Technology/OneDrive/Desktop/YAKOUT_APP"
+else:
+    WORKSPACE_DIR = BASE_DIR
+
 CHARTS_DIR = os.path.join(WORKSPACE_DIR, "charts")
 os.makedirs(CHARTS_DIR, exist_ok=True)
 
